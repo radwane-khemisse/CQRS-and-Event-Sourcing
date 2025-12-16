@@ -2,8 +2,12 @@ package net.redone.event_sourcing.command.controllers;
 
 import net.redone.event_sourcing.command.commands.AddAccountCommand;
 import net.redone.event_sourcing.command.commands.CreditAccountCommand;
+import net.redone.event_sourcing.command.commands.DebitAccountCommand;
+import net.redone.event_sourcing.command.commands.UpdateAccountStatusCommand;
 import net.redone.event_sourcing.command.dtos.AddNewAccountRequestDTO;
 import net.redone.event_sourcing.command.dtos.CreditAccountRequestDTO;
+import net.redone.event_sourcing.command.dtos.DebitAccountRequestDTO;
+import net.redone.event_sourcing.command.dtos.UpdateAccountStatusDTO;
 import org.axonframework.commandhandling.gateway.CommandGateway;
 import org.axonframework.eventsourcing.eventstore.EventStore;
 import org.springframework.web.bind.annotation.*;
@@ -40,6 +44,25 @@ public class AccountCommandController {
                 request.accountId(),
                 request.amount(),
                 request.currency()
+        ));
+        return result;
+    }
+
+    @PostMapping("/debit")
+    public CompletableFuture<String> debitAccount(@RequestBody DebitAccountRequestDTO request){
+        CompletableFuture<String> result = this.commandGateway.send(new DebitAccountCommand(
+                request.accountId(),
+                request.amount(),
+                request.currency()
+        ));
+        return result;
+    }
+
+    @PutMapping("/updateStatus")
+    public CompletableFuture<String> updateStatus(@RequestBody UpdateAccountStatusDTO request){
+        CompletableFuture<String> result = this.commandGateway.send(new UpdateAccountStatusCommand(
+                request.accountId(),
+                request.accountStatus()
         ));
         return result;
     }
