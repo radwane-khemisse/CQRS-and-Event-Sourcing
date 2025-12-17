@@ -11,11 +11,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>ma.enset</groupId>
+    <groupId>net.redone</groupId>
     <artifactId>CQRS-Event-Sourcing</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>CQRS-Event-Sourcing</name>
-    <description>CQRS-Event-Sourcing</description>
+    <name>Event-Sourcing-CQRS</name>
+    <description>Event Sourcing with CQRS and Axon</description>
 
     <properties>
         <java.version>21</java.version>
