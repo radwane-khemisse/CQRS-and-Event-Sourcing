@@ -20,8 +20,8 @@ import java.util.stream.Stream;
 @RequestMapping("/commands/accounts")
 public class AccountCommandController {
 
-    private CommandGateway commandGateway;
-    private EventStore eventStore;
+    private final CommandGateway commandGateway;
+    private final EventStore eventStore;
 
     public AccountCommandController(CommandGateway commandGateway, EventStore eventStore) {
         this.commandGateway = commandGateway;
@@ -30,41 +30,37 @@ public class AccountCommandController {
 
     @PostMapping("/add")
     private CompletableFuture<String> addNewAccount(@RequestBody AddNewAccountRequestDTO requestDTO) {
-        CompletableFuture<String> response = commandGateway.send(new AddAccountCommand(
-                UUID.randomUUID().toString(),
-                requestDTO.currency(),
-                requestDTO.initialBalance()
+        return commandGateway.send(new AddAccountCommand(
+            UUID.randomUUID().toString(),
+            requestDTO.currency(),
+            requestDTO.initialBalance()
         ));
-        return response;
     }
 
     @PostMapping("/credit")
     public CompletableFuture<String> creditAccount(@RequestBody CreditAccountRequestDTO request){
-        CompletableFuture<String> result = this.commandGateway.send(new CreditAccountCommand(
-                request.accountId(),
-                request.amount(),
-                request.currency()
+        return commandGateway.send(new CreditAccountCommand(
+            request.accountId(),
+            request.amount(),
+            request.currency()
         ));
-        return result;
     }
 
     @PostMapping("/debit")
     public CompletableFuture<String> debitAccount(@RequestBody DebitAccountRequestDTO request){
-        CompletableFuture<String> result = this.commandGateway.send(new DebitAccountCommand(
-                request.accountId(),
-                request.amount(),
-                request.currency()
+        return commandGateway.send(new DebitAccountCommand(
+            request.accountId(),
+            request.amount(),
+            request.currency()
         ));
-        return result;
     }
 
     @PutMapping("/updateStatus")
     public CompletableFuture<String> updateStatus(@RequestBody UpdateAccountStatusDTO request){
-        CompletableFuture<String> result = this.commandGateway.send(new UpdateAccountStatusCommand(
-                request.accountId(),
-                request.accountStatus()
+        return commandGateway.send(new UpdateAccountStatusCommand(
+            request.accountId(),
+            request.accountStatus()
         ));
-        return result;
     }
     @ExceptionHandler(Exception.class)
     public String exceptionHandler(Exception  exception){
